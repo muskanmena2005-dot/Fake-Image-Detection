@@ -2,7 +2,6 @@ import streamlit as st
 import tensorflow as tf
 import numpy as np
 from PIL import Image
-import json
 import matplotlib.pyplot as plt
 
 # ---------------- PAGE SETUP ----------------
@@ -22,10 +21,14 @@ st.markdown("""
     </p>
 """, unsafe_allow_html=True)
 
-# ---------------- LOAD MODEL ----------------
+# ---------------- LOAD MODEL (FIXED) ----------------
 @st.cache_resource
 def load_model():
-    return tf.keras.models.load_model("fake_image_detector.h5")
+    model = tf.keras.models.load_model(
+        "fake_image_detector.h5",
+        compile=False
+    )
+    return model
 
 model = load_model()
 
@@ -87,7 +90,7 @@ if uploaded_file:
     # 📊 progress bar
     st.progress(real)
 
-    # 🎯 FIXED DECISION LOGIC (IMPORTANT)
+    # 🎯 DECISION LOGIC
     if real >= 0.65:
         st.success("🎉 Looks Real")
         st.balloons()
